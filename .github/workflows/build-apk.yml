@@ -107,6 +107,26 @@ jobs:
           if-no-files-found: error
           retention-days: 90
 
+      - name: Publish APK to GitHub Release
+        if: success() && (steps.signing.outputs.has_signing != 'true' || github.event.inputs.build_type == 'debug')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          APK="$(find app/build/outputs/apk/debug -name '*.apk' | head -n 1)"
+          if [ -z "$APK" ]; then
+            echo "No debug APK found" | tee -a /tmp/build.log
+            exit 1
+          fi
+          cp "$APK" "GBZ-Spy-Camera.apk"
+          TAG="v1.0.0"
+          NOTES="Full-featured GBZ Spy Camera Android APK (debug build, all features enabled). Built from commit ${{ github.sha }}. Workflow run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "GBZ-Spy-Camera.apk" --clobber
+          else
+            gh release create "$TAG" "GBZ-Spy-Camera.apk" --title "GBZ Spy Camera v1.0.0" --notes "$NOTES" --target "${{ github.sha }}"
+          fi
+
       - name: Publish failure diagnostics
         if: failure()
         env:
