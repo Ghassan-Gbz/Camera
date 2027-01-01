@@ -91,10 +91,17 @@ fun CameraScreen(
             }
             selectedLens = next
             previewRef?.let { pv ->
-                cameraManager.bindCamera(lifecycleOwner, pv, next, selectedProfile) { proxy ->
-                    if (isStreaming) encoderRef?.encodeFrame(proxy)
-                    proxy.close()
-                }
+                cameraManager.bindCamera(
+                    lifecycleOwner = lifecycleOwner,
+                    previewView = pv,
+                    lens = next,
+                    profile = selectedProfile,
+                    onFrame = { proxy ->
+                        if (isStreaming) encoderRef?.encodeFrame(proxy)
+                        proxy.close()
+                    },
+                    onError = { errorMsg = it }
+                )
             }
         }
     }
@@ -173,10 +180,17 @@ fun CameraScreen(
                     }
                     selectedLens = next
                     previewRef?.let { pv ->
-                        cameraManager.bindCamera(lifecycleOwner, pv, next, selectedProfile) { proxy ->
-                            if (isStreaming) encoderRef?.encodeFrame(proxy)
-                            proxy.close()
-                        }
+                        cameraManager.bindCamera(
+                            lifecycleOwner = lifecycleOwner,
+                            previewView = pv,
+                            lens = next,
+                            profile = selectedProfile,
+                            onFrame = { proxy ->
+                                if (isStreaming) encoderRef?.encodeFrame(proxy)
+                                proxy.close()
+                            },
+                            onError = { errorMsg = it }
+                        )
                     }
                 }) {
                     Icon(Icons.Rounded.Cameraswitch, contentDescription = "Switch camera")
