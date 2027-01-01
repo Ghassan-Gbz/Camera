@@ -1,0 +1,6 @@
+{
+  "name": "GBZ Spy Camera",
+  "description": "Production-quality Android remote camera & live monitoring project studio by Ghassan Bin Zia, featuring live browser peer-to-peer preview, complete Kotlin/Compose source explorer, and GitHub Actions APK export.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
