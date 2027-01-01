@@ -19,7 +19,7 @@ on:
 
 permissions:
   contents: write
-  gists: write
+  issues: write
 
 jobs:
   build-apk:
@@ -113,7 +113,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           { echo "=== Run ${{ github.run_id }} failure diagnostics ==="; cat /tmp/build.log 2>/dev/null || true; } > /tmp/diag.txt
-          gh gist create /tmp/diag.txt --public --desc "GBZ APK build diagnostics run ${{ github.run_id }}" || true
+          gh issue create --title "APK build diagnostics (run ${{ github.run_id }})" --body-file /tmp/diag.txt || true
 
       - name: Remove decoded keystore
         if: always()
